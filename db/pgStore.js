@@ -70,7 +70,7 @@ class PgStore {
     let number = 1; while (used.has(number)) number++;
     await this.pool.query(
       `insert into participants(id,number,gender,age_range,education,prior_experience)
-       values($1,$2,$3,$4,$5,$6) overriding system value`,
+       values($1,$2,$3,$4,$5,$6)`,
       [id, number, body.gender || '', body.ageRange || '', body.education || '', body.priorExperience || '']
     );
     return this.getParticipant(id);
